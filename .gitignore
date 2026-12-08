@@ -1,0 +1,37 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
+*.tfstate
+.terraform/
+
+# Python build/install artefacts
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Terraform
+*.tfstate.*
+*.tfvars
+crash.log
+
+# Local data and documents (customer files, downloaded tender PDFs)
+data/
+*.pdf
+*.sqlite
+*.db
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Markdown kept local; only the root README is published
+*.md
+!README.md

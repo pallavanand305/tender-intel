@@ -1,0 +1,18 @@
+{% extends "web/base.html" %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<h1>Certificates</h1>
+<p>A document counts toward eligibility only after finance has verified it.</p>
+<table>
+  <tr><th>Type</th><th>Valid to</th><th>Verified</th></tr>
+  {% for doc in docs %}
+  <tr><td>{{ doc.doc_type }}</td><td>{{ doc.valid_to|default:"-" }}</td><td>{{ doc.verified|yesno:"yes,no" }}</td></tr>
+  {% endfor %}
+</table>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  <p><label>Type <select name="doc_type">{% for t in doc_types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}</select></label></p>
+  <p><label>Valid to <input type="date" name="valid_to"></label></p>
+  <p><input type="file" name="file" accept="application/pdf" required></p>
+  <button type="submit">Upload</button>
+</form>
+{% endblock %}

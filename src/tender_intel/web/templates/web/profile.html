@@ -1,0 +1,15 @@
+{% extends "web/base.html" %}
+{% block title %}Company profile{% endblock %}
+{% block content %}
+<h1>Company profile</h1>
+<p>Every eligibility decision reads these fields, so an empty value becomes a gap.</p>
+<form method="post">{% csrf_token %}
+  <p><label>Name <input name="name" value="{{ company.name }}" required></label></p>
+  <p><label>Udyam number <input name="udyam_no" value="{{ company.udyam_no|default_if_none:'' }}"></label></p>
+  <p><label>Annual turnover (INR) <input name="annual_turnover_inr" value="{{ company.annual_turnover_inr|default_if_none:'' }}"></label></p>
+  <p><label>Years in business <input name="years_in_business" value="{{ company.years_in_business|default_if_none:'' }}"></label></p>
+  <p><label>Categories (comma separated) <input name="categories" value="{{ company.categories|join:', ' }}"></label></p>
+  <p><label>Service states (comma separated) <input name="service_states" value="{{ company.service_states|join:', ' }}"></label></p>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

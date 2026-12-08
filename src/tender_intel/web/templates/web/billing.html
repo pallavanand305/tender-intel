@@ -1,0 +1,9 @@
+{% extends "web/base.html" %}
+{% block title %}Billing{% endblock %}
+{% block content %}
+<h1>Billing</h1>
+<p>Current period: {{ invoice.period }}</p>
+<p>Plan: {{ invoice.currency }} {{ invoice.amount_inr }} per month</p>
+<p>Digests delivered so far: {{ deliveries }}</p>
+<form method="post" action="{% url 'checkout' %}">{% csrf_token %}<button type="submit">Subscribe</button></form>
+{% endblock %}

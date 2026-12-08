@@ -1,0 +1,17 @@
+{% extends "web/base.html" %}
+{% block title %}Matches{% endblock %}
+{% block content %}
+<h1>{{ company.name }}: matched tenders</h1>
+{% if not matches %}<p>No scored tenders yet. New tenders are scored nightly.</p>{% endif %}
+<ul>
+{% for item in matches %}
+  <li>
+    <strong>{{ item.score }}</strong> [{{ item.verdict }}]
+    <a href="{{ item.tender.raw_url }}" rel="noopener noreferrer">{{ item.tender.title }}</a>
+    &mdash; {{ item.tender.department|default:"department not listed" }},
+    deadline {{ item.tender.deadline|default:"not listed" }}
+    {% if item.gaps %}<em>gaps: {{ item.gaps|join:", " }}</em>{% endif %}
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

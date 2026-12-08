@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: tender_intel
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: tender_intel_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U tender_intel"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+
+    env:
+      TI_DATABASE_URL: postgresql+psycopg://tender_intel:postgres@localhost:5432/tender_intel_test
+      TI_REDIS_URL: redis://localhost:6379/0
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests migrations
+      - run: pytest -q
+
+      # Proves the migrations are valid PostgreSQL, not just valid Python.
+      - name: Apply migrations against a real PostgreSQL
+        run: alembic upgrade head && alembic downgrade base
+
+      - name: Build the image
+        run: docker build -t tender-intel:ci .
