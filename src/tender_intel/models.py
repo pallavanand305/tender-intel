@@ -100,6 +100,7 @@ class CompanyDocument(Base):
     __tablename__ = "company_documents"
 
     id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
+    tenant_id: Mapped[int] = mapped_column(BigInteger, nullable=False, index=True)
     company_id: Mapped[int] = mapped_column(ForeignKey("companies.id"), nullable=False, index=True)
     doc_type: Mapped[str] = mapped_column(String(40), nullable=False)
     s3_key: Mapped[str] = mapped_column(Text, nullable=False)

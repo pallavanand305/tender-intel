@@ -74,6 +74,7 @@ def upgrade() -> None:
     op.create_table(
         "company_documents",
         sa.Column("id", sa.BigInteger(), primary_key=True),
+        sa.Column("tenant_id", sa.BigInteger(), nullable=False, index=True),
         sa.Column("company_id", sa.BigInteger(), sa.ForeignKey("companies.id"), nullable=False, index=True),
         sa.Column("doc_type", sa.String(40), nullable=False),
         sa.Column("s3_key", sa.Text(), nullable=False),

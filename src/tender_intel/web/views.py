@@ -177,6 +177,7 @@ def documents(request):
             valid_to = request.POST.get("valid_to") or None
             session.add(
                 CompanyDocument(
+                    tenant_id=company.tenant_id,
                     company_id=company.id,
                     doc_type=doc_type,
                     s3_key=f"companies/{company.id}/{key.split('/', 1)[1]}",
