@@ -9,12 +9,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from sqlalchemy import BigInteger, Integer, create_engine, select  # noqa: E402
 from sqlalchemy.dialects.postgresql import ARRAY  # noqa: E402
-from sqlalchemy.types import JSON  # noqa: E402
 from sqlalchemy.orm import sessionmaker  # noqa: E402
+from sqlalchemy.types import JSON  # noqa: E402
 
 from tender_intel.db import Base  # noqa: E402
 from tender_intel.extraction.schema import TenderExtraction as TenderExtractionFields  # noqa: E402
-from tender_intel.matching.compute import compute_match, requirement_facts, recompute  # noqa: E402
+from tender_intel.matching.compute import compute_match, recompute, requirement_facts  # noqa: E402
 from tender_intel.matching.engine import (  # noqa: E402
     VERDICT_ELIGIBLE,
     VERDICT_GAPS,

@@ -12,10 +12,10 @@ from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
 from django.db import transaction
-from sqlalchemy import func
 from django.http import HttpResponseBadRequest
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
+from sqlalchemy import func
 
 from tender_intel.db import SessionLocal
 from tender_intel.models import AlertDelivery, Company, CompanyDocument, Match, Tender

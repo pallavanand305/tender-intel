@@ -13,8 +13,19 @@ from sqlalchemy.orm import sessionmaker  # noqa: E402
 from sqlalchemy.types import JSON  # noqa: E402
 
 from tender_intel.db import Base  # noqa: E402
-from tender_intel.digest import OutboxSender, alertable_items, render, send_company_digests  # noqa: E402
-from tender_intel.models import AlertDelivery, Company, Match, Tender, TenderExtraction  # noqa: E402
+from tender_intel.digest import (  # noqa: E402
+    OutboxSender,
+    alertable_items,
+    render,
+    send_company_digests,
+)
+from tender_intel.models import (  # noqa: E402
+    AlertDelivery,
+    Company,
+    Match,
+    Tender,
+    TenderExtraction,
+)
 
 DAY = date(2026, 12, 9)
 

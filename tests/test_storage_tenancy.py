@@ -4,7 +4,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from tender_intel.storage import LocalStorage, document_key  # noqa: E402
-from tender_intel.tenancy import TENANT_TABLES, TENANT_VIA_COMPANY, enable_rls_sql, set_tenant  # noqa: E402
+from tender_intel.tenancy import (  # noqa: E402
+    TENANT_TABLES,
+    TENANT_VIA_COMPANY,
+    enable_rls_sql,
+    set_tenant,
+)
 
 
 def test_storage_round_trip(tmp_path):

@@ -44,7 +44,8 @@ class InMemoryCursorStore:
         return entry.cursor if entry else None
 
     def save_cursor(self, source: str, cursor: str) -> None:
-        self._rows[source] = StateEntry(cursor=cursor, last_listing=self._rows.get(source, StateEntry(cursor)).last_listing)
+        existing = self._rows.get(source, StateEntry(cursor))
+        self._rows[source] = StateEntry(cursor=cursor, last_listing=existing.last_listing)
 
 
 class PageCursorStore:

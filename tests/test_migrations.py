@@ -30,8 +30,8 @@ def ddl(tmp_path_factory):
 
 
 def test_every_model_table_is_created(ddl):
-    from tender_intel.db import Base
     import tender_intel.models  # noqa: F401 - registers the tables
+    from tender_intel.db import Base
 
     for table in Base.metadata.tables:
         assert f"CREATE TABLE {table} (" in ddl, f"{table} is never created"
